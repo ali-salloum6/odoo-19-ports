@@ -113,3 +113,23 @@ class TestPaymentStateKeepDraft(AccountTestInvoicingCommon):
         payment = self._register_payment(invoice)
         self.assertEqual(payment.state, "draft")
         self.assertEqual(payment.invoice_ids, invoice)
+
+    def test_08_batch_payments_keep_draft(self):
+        """Paying several invoices at once keeps each payment in draft, and
+        posting the payments then pays the invoices."""
+        self.company.register_customer_payment_state = "draft"
+        invoices = self._make_invoice("out_invoice") + self._make_invoice(
+            "out_invoice"
+        )
+        wizard = (
+            self.env["account.payment.register"]
+            .with_context(active_model="account.move", active_ids=invoices.ids)
+            .create({"journal_id": self.bank_journal.id, "group_payment": False})
+        )
+        payments = wizard._create_payments()
+        self.assertEqual(len(payments), 2)
+        self.assertEqual(set(payments.mapped("state")), {"draft"})
+        self.assertEqual(set(invoices.mapped("payment_state")), {"not_paid"})
+        self.assertEqual(payments.invoice_ids, invoices)
+        payments.action_post()
+        self.assertEqual(set(invoices.mapped("payment_state")), {"paid"})
