@@ -6,8 +6,8 @@ Modules from the [Odoo Community Association (OCA)](https://github.com/OCA), por
 
 | Module | Source | Ported | Tests on 19.0 | Changes needed |
 |---|---|---|---|---|
-| [sale_partner_order_template](sale_partner_order_template) | [OCA/sale-workflow, 18.0](https://github.com/OCA/sale-workflow/tree/18.0/sale_partner_order_template) | 29 Nov 2026 | 5 of 5 pass | Version number only |
 | [account_payment_state_keep_draft](account_payment_state_keep_draft) | [OCA/account-invoicing, 18.0](https://github.com/OCA/account-invoicing/tree/18.0/account_payment_state_keep_draft) | 29 Nov 2026 | 8 of 8 pass, one of them new | Rewrote the payment wizard override (see below) |
+| [sale_partner_order_template](sale_partner_order_template) | [OCA/sale-workflow, 18.0](https://github.com/OCA/sale-workflow/tree/18.0/sale_partner_order_template) | 29 Nov 2026 | 5 of 5 pass | Just the version number |
 
 ### account_payment_state_keep_draft
 
@@ -23,7 +23,7 @@ So 3 of the module's 7 tests failed. The port skips posting and reconciliation w
 You need Docker.
 
 ```bash
-scripts/test.sh sale_partner_order_template
+scripts/test.sh account_payment_state_keep_draft
 ```
 
 The script starts PostgreSQL 16, installs the module on a new database in the official `odoo:19.0` image, runs the module's own tests and prints PASS or FAIL. The full log goes to `logs/`.
